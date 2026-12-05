@@ -1,0 +1,30 @@
+{
+  "name": "powder-ridge-ski-resort-tycoon",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Powder Ridge Ski Resort Tycoon desktop and mobile app wrapper",
+  "main": "electron/main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "build:windows": "electron-builder --win nsis",
+    "cap:add:android": "cap add android",
+    "cap:sync": "cap sync android",
+    "cap:open:android": "cap open android"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^7.4.3",
+    "electron": "^37.2.6",
+    "electron-builder": "^26.0.12"
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.4.3",
+    "@capacitor/core": "^7.4.3"
+  },
+  "build": {
+    "appId": "com.powderridge.tycoon",
+    "productName": "Powder Ridge Ski Resort Tycoon",
+    "files": ["index.html", "manifest.webmanifest", "sw.js", "assets/**/*", "electron/**/*", "capacitor.config.ts"],
+    "win": {"target": ["nsis"]},
+    "nsis": {"oneClick": false, "allowToChangeInstallationDirectory": true, "createDesktopShortcut": true}
+  }
+}
