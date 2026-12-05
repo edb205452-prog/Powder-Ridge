@@ -1,3 +1,4 @@
+
 name: Build Powder Ridge installers
 
 on:
@@ -32,6 +33,7 @@ jobs:
           distribution: temurin
           java-version: 17
       - run: npm install
+      - run: npm install --save-dev typescript
       - run: npx cap add android
       - run: npx cap sync android
       - run: cd android && chmod +x gradlew && ./gradlew assembleDebug
